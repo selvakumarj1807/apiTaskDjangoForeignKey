@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Employee Management API (Django Backend)",
+    "_postman_id": "b6e8d0e4-34f9-4e12-9e78-cf2358b33a7f",
+    "description": "Postman collection to test Django Employee + Department API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"department_id\": 10,\n    \"department_name\": \"BA\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/departments/",
+              "protocol": "http",
+              "host": ["127.0.0.1"],
+              "port": "8000",
+              "path": ["api", "departments", ""]
+            }
+          }
+        },
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/departments/",
+              "protocol": "http",
+              "host": ["127.0.0.1"],
+              "port": "8000",
+              "path": ["api", "departments", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"employee_id\": 101,\n    \"name\": \"Sara\",\n    \"department\": 10\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/employeeDetails/",
+              "protocol": "http",
+              "host": ["127.0.0.1"],
+              "port": "8000",
+              "path": ["api", "employeeDetails", ""]
+            }
+          }
+        },
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/employeeDetails/",
+              "protocol": "http",
+              "host": ["127.0.0.1"],
+              "port": "8000",
+              "path": ["api", "employeeDetails", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Employee by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/employeeDetails/101/",
+              "protocol": "http",
+              "host": ["127.0.0.1"],
+              "port": "8000",
+              "path": ["api", "employeeDetails", "101", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Employee by Query Param",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/employeeDetails/by_query/?employee_id=101",
+              "protocol": "http",
+              "host": ["127.0.0.1"],
+              "port": "8000",
+              "path": ["api", "employeeDetails", "by_query", ""],
+              "query": [
+                { "key": "employee_id", "value": "101" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
